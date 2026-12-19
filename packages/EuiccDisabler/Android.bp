@@ -1,0 +1,31 @@
+//
+// Copyright (C) 2026 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+android_app {
+    name: "NothingEuiccDisabler",
+
+    srcs: ["src/**/*.kt"],
+
+    system_ext_specific: true,
+    certificate: "platform",
+    platform_apis: true,
+    privileged: true,
+
+    optimize: {
+        proguard_flags_files: ["proguard.flags"],
+    },
+    required: [
+        "org.lineageos.euiccdisabler.xml",
+    ],
+}
+
+prebuilt_etc {
+    sub_dir: "permissions",
+    name: "org.lineageos.euiccdisabler.xml",
+    filename: "org.lineageos.euiccdisabler.xml",
+    src: "org.lineageos.euiccdisabler.xml",
+    system_ext_specific: true,
+}
